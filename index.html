@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личная CRM — учёт оплат и документов</title>
+  <meta name="description" content="Личная CRM для сделок, оплат, документов и напоминаний">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body><div style="padding:12px;background:#fff2c6;text-align:center">ДЕМОВЕРСИЯ — все данные вымышлены. Не вводите рабочие данные.</div>
+  <section id="file-start" class="file-start" hidden>
+    <div class="file-start-card">
+      <div class="brand-mark">М</div>
+      <h1>CRM нужно запускать через ярлык</h1>
+      <p>Этот HTML-файл сам по себе не подключается к базе данных. Поэтому при прямом открытии в Chrome рабочая CRM не появится.</p>
+      <p>Откройте в этой же папке файл:</p>
+      <code>Запустить CRM.cmd</code>
+      <p>Он запустит CRM и откроет её в браузере по адресу <strong>http://127.0.0.1:4188</strong>.</p>
+    </div>
+  </section>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">М</span><div><strong>Личная CRM</strong><small>Учёт и документы</small></div></div>
+      <nav class="navigation" aria-label="Разделы">
+        <button type="button" data-view="overview" class="active"><span class="nav-icon">◫</span> Обзор</button>
+        <button type="button" data-view="clients"><span class="nav-icon">♙</span> Клиенты</button>
+        <div class="nav-group-label">УЧЁТ ОПЛАТ</div>
+        <button type="button" data-view="deals_mine"><span class="nav-icon">↙</span> Сделки со мной</button>
+        <button type="button" data-view="deals_center"><span class="nav-icon">↗</span> Сделки с УЦ</button>
+        <button type="button" data-view="money"><span class="nav-icon">⇄</span> Движение денег</button>
+        <button type="button" data-view="payables"><span class="nav-icon">◈</span> Кому платить</button>
+        <div class="nav-group-label">РАБОТА С КЛИЕНТАМИ</div>
+        <button type="button" data-view="documents"><span class="nav-icon">▣</span> Документы</button>
+        <button type="button" data-view="calendar"><span class="nav-icon">▦</span> Календарь</button>
+      </nav>
+      <div class="sidebar-foot"><span class="local-dot"></span> Работает на этом ноутбуке<br><small>Данные хранятся локально</small></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div><span class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h1 id="view-title">Обзор</h1></div>
+        <div class="top-actions"><label class="month-control">Месяц <input id="month" type="month"></label><button type="button" id="backup-button" class="button secondary">Сделать копию</button></div>
+      </header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog id="editor"><form id="editor-form" method="dialog"><div class="dialog-head"><div><h2 id="dialog-title"></h2><p id="dialog-subtitle" hidden></p><p id="dialog-state" hidden></p></div><button type="button" id="close-dialog" class="icon-button" aria-label="Закрыть">×</button></div><div id="dialog-fields"></div><div class="dialog-actions"><button type="button" id="delete-deal" class="button danger" hidden>Удалить сделку</button><button type="button" id="cancel-dialog" class="button secondary">Отмена</button><button type="submit" class="button primary">Сохранить</button></div></form></dialog>
+  <dialog id="delete-confirm" aria-labelledby="delete-question">
+    <form method="dialog">
+      <div class="dialog-head"><h2 id="delete-question"></h2></div>
+      <p id="delete-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" class="button secondary" autofocus>Отмена</button>
+        <button type="button" id="confirm-delete" class="button danger">Удалить</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="balances-editor"><form id="balances-form"><div class="dialog-head"><div><span class="eyebrow">КОМУ ПЛАТИТЬ</span><h2>Деньги на карте</h2></div><button type="button" id="close-balances" class="icon-button" aria-label="Закрыть">×</button></div><div class="form-grid balance-fields"><div class="field"><label for="card-balance">Весь остаток на карте, ₽</label><input id="card-balance" name="card_balance" type="text" inputmode="decimal" placeholder="Укажите сумму"></div><div class="field"><label for="unstarted-money">Деньги клиентов без оформленных сделок, ₽</label><input id="unstarted-money" name="unstarted_clients_money" type="text" inputmode="decimal" placeholder="Если нет — оставьте пустым"></div><p class="form-help">Остаток на карте вводится вручную, как в Excel. Сумма по сделкам к списанию считается автоматически.</p><span id="balance-error" role="alert"></span></div><div class="dialog-actions"><button type="button" id="cancel-balances" class="button secondary">Отмена</button><button type="submit" class="button primary">Сохранить</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelector('.shell').hidden = true;
+      document.getElementById('file-start').hidden = false;
+    } else {
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = './app.js';
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>
